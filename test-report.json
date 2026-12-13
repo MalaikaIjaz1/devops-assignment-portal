@@ -1,9 +1,9 @@
 {
   "repository": "devops-lab-mid",
   "branch": "main",
-  "commit_sha": "d97f90177ccae74ee5394dd6670db37cae65c6f8",
-  "run_id": "1",
-  "timestamp": "2026-12-13T10:54:05+00:00",
+  "commit_sha": "043ff0fbbfb4f442cfda072d9e4b1e42006af5d8",
+  "run_id": "2",
+  "timestamp": "2026-12-13T10:56:17+00:00",
   "job_name": "fa22-bsc-014-assignment-pipeline",
   "tests": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "name": "test_submission_with_invalid_url_is_rejected",
-      "result": "passed",
-      "failure_message": null
+      "result": "failed",
+      "failure_message": "assert 302 == 400\n +  where 302 = <WrapperTestResponse streamed [302 FOUND]>.status_code"
     }
   ],
   "total": 3,
-  "passed": 3,
-  "failed": 0,
-  "status": "passed"
+  "passed": 2,
+  "failed": 1,
+  "status": "failed"
 }

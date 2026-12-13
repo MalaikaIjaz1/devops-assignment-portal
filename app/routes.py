@@ -55,7 +55,6 @@ def _is_valid_hostname(hostname):
 
 def validate_submission_url(value):
     """Return a human readable error for a bad URL, or None when it is valid."""
-    return None
     if any(character.isspace() for character in value):
         return "Submission URL must not contain spaces."
 
