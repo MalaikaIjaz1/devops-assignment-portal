@@ -30,6 +30,7 @@ services:
       JENKINS_URL: http://controller:8080
       JENKINS_AGENT_NAME: fa22-bsc-014-linux
       JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_WEB_SOCKET: "true"
       JENKINS_SECRET: ${JENKINS_AGENT_SECRET:?JENKINS_AGENT_SECRET must be set in .env}
     extra_hosts:
       - "host.docker.internal:host-gateway"

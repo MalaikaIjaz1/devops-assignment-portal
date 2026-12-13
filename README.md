@@ -98,8 +98,8 @@ docker compose up -d --build agent
 ```
 
 5. Create the pipeline job `fa22-bsc-014-assignment-pipeline` with
-   *Pipeline script from SCM*, SCM *Git*, the repository URL, branch `*/main`
-   and script path `Jenkinsfile`.
+   *Pipeline script from SCM*, SCM *Git*, the repository URL, branch `*/main`,
+   script path `Jenkinsfile` and **Build Triggers → Poll SCM** set to `H/5 * * * *`.
 
 ## Task 4 — Pipeline
 
@@ -113,9 +113,9 @@ The `Jenkinsfile` runs on the `fa22-bsc-014-linux` agent with these stages:
 6. **Archive Artifacts** — archives `test-report.json` and `test-results.xml`
 7. **Send Report** — posts the report to `http://host.docker.internal:5001/report`
 
-Polling (`pollSCM('H/5 * * * *')`) triggers the build automatically after a push. A
-failing test marks the build FAILED, while the report stages still run, so the receiver
-always receives a report.
+Polling (`H/5 * * * *`, configured under the job's Build Triggers) triggers the build
+automatically after a push. A failing test marks the build FAILED, while the report stages
+still run, so the receiver always receives a report.
 
 ## Task 5 — Controller/Agent demonstration
 

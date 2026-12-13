@@ -1,8 +1,10 @@
 pipeline {
     agent { label 'fa22-bsc-014-linux' }
 
+    // Automatic triggering uses SCM polling (job Build Triggers -> Poll SCM,
+    // schedule "H/5 * * * *"); this Jenkins version no longer accepts pollSCM
+    // inside the declarative options block.
     options {
-        pollSCM('H/5 * * * *')
         buildDiscarder(logRotator(numToKeepStr: '30'))
         disableConcurrentBuilds()
     }
