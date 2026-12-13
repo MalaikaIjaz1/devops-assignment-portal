@@ -1,0 +1,52 @@
+name: fa22-bsc-014-jenkins
+
+services:
+  controller:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: fa22-bsc-014-jenkins-controller
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+    volumes:
+      - fa22-bsc-014-jenkins-home:/var/jenkins_home
+    networks:
+      - fa22-bsc-014-jenkins-network
+    cpus: 2.0
+    mem_limit: 2g
+
+  agent:
+    build:
+      context: ./docker
+      dockerfile: agent.Dockerfile
+    image: fa22-bsc-014-jenkins-agent
+    container_name: fa22-bsc-014-jenkins-agent
+    restart: unless-stopped
+    depends_on:
+      - controller
+    environment:
+      JENKINS_URL: http://controller:8080
+      JENKINS_AGENT_NAME: fa22-bsc-014-linux
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_SECRET: ${JENKINS_AGENT_SECRET:?JENKINS_AGENT_SECRET must be set in .env}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - fa22-bsc-014-agent-workspace:/home/jenkins/agent
+    networks:
+      - fa22-bsc-014-jenkins-network
+    cpus: 1.0
+    mem_limit: 1g
+
+volumes:
+  fa22-bsc-014-jenkins-home:
+    name: fa22-bsc-014-jenkins-home
+  fa22-bsc-014-agent-workspace:
+    name: fa22-bsc-014-agent-workspace
+
+networks:
+  fa22-bsc-014-jenkins-network:
+    name: fa22-bsc-014-jenkins-network
+    driver: bridge

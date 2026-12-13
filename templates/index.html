@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Submission Portal</title>
+  <style>
+    :root {
+      --blue-900: #0a2540;
+      --blue-800: #0f3563;
+      --blue-700: #154a86;
+      --blue-600: #1d64b0;
+      --blue-500: #2c7fd6;
+      --blue-100: #e8f1fb;
+      --blue-050: #f4f8fd;
+      --ink: #10233b;
+      --muted: #5b7089;
+      --line: #d7e2ef;
+      --white: #ffffff;
+      --danger: #b3261e;
+      --danger-bg: #fdecea;
+      --success: #0f6b3f;
+      --success-bg: #e9f7f0;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(16, 35, 59, .06), 0 12px 30px rgba(16, 35, 59, .07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--blue-050);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue-600); }
+
+    .container {
+      width: min(1060px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: linear-gradient(135deg, var(--blue-900), var(--blue-700));
+      color: var(--white);
+      padding: 1.5rem 0;
+      border-bottom: 3px solid var(--blue-500);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: .2px;
+    }
+
+    .brand-text p {
+      margin: .15rem 0 0;
+      font-size: .82rem;
+      color: #c6dcf3;
+    }
+
+    .badge {
+      margin-left: auto;
+      padding: .35rem .7rem;
+      border-radius: 999px;
+      font-size: .72rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .3);
+    }
+
+    /* ---------- Layout ---------- */
+    main { padding: 2rem 0 3rem; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem .5rem;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--blue-800);
+    }
+
+    .card-header p {
+      margin: .25rem 0 0;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    .count-pill {
+      flex: none;
+      padding: .25rem .65rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--blue-700);
+      background: var(--blue-100);
+      border: 1px solid #cfe0f4;
+    }
+
+    .card-body { padding: 1rem 1.5rem 1.5rem; }
+
+    /* ---------- Alerts ---------- */
+    .alert {
+      padding: .9rem 1.1rem;
+      margin: 0 0 1.25rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .9rem;
+    }
+
+    .alert ul { margin: .5rem 0 0; padding-left: 1.15rem; }
+    .alert li { margin-bottom: .2rem; }
+    .alert-success { background: var(--success-bg); border-color: #bfe3d1; color: var(--success); }
+    .alert-error { background: var(--danger-bg); border-color: #f4c7c3; color: var(--danger); }
+
+    /* ---------- Form ---------- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem 1.25rem;
+    }
+
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: .86rem;
+      font-weight: 600;
+      color: #1d3a5c;
+    }
+
+    .field label .optional {
+      font-weight: 400;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      padding: .68rem .8rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    input::placeholder { color: #9aabbd; }
+
+    input:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(44, 127, 214, .16);
+    }
+
+    input[aria-invalid="true"] { border-color: var(--danger); }
+    input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(179, 38, 30, .13); }
+
+    .field-error {
+      margin: 0;
+      font-size: .8rem;
+      color: var(--danger);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: .72rem 1.5rem;
+      font: inherit;
+      font-weight: 600;
+      color: var(--white);
+      background: var(--blue-700);
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--blue-800); }
+    .btn:focus-visible { outline: 3px solid rgba(44, 127, 214, .5); outline-offset: 2px; }
+    .btn:active { transform: translateY(1px); }
+
+    .form-note {
+      margin: 0;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Submission table ---------- */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+
+    thead th {
+      padding: .7rem 1rem;
+      text-align: left;
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--blue-100);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: .8rem 1rem;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: #fbfdff; }
+
+    .col-index { width: 1%; color: var(--muted); }
+
+    .registration {
+      display: inline-block;
+      padding: .12rem .45rem;
+      border-radius: 5px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .82rem;
+      background: var(--blue-100);
+    }
+
+    .url-cell a {
+      color: var(--blue-600);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .url-cell a:hover { text-decoration: underline; }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: var(--blue-050);
+    }
+
+    .empty-title { margin: 0 0 .3rem; font-weight: 600; color: var(--blue-800); }
+    .empty-text { margin: 0; font-size: .86rem; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      padding: 1.1rem 0;
+      font-size: .8rem;
+      color: var(--muted);
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 760px) {
+      .container { width: calc(100% - 1.75rem); }
+      .form-grid { grid-template-columns: 1fr; }
+      .badge { display: none; }
+      .brand-text h1 { font-size: 1.02rem; }
+      .brand-text p { font-size: .75rem; }
+      .card-header { padding-inline: 1.1rem; }
+      .card-body { padding-inline: 1.1rem; }
+      .col-index { display: none; }
+      thead th, tbody td { padding-inline: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.5 8.6 12 4.8l9.5 3.8L12 12.4 2.5 8.6Z"/>
+          <path d="M6 10.6V15c0 1.6 2.7 2.9 6 2.9s6-1.3 6-2.9v-4.4"/>
+          <path d="M20.4 9.4v4.2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Assignment Submission Portal</h1>
+        <p>Faculty of Computing &amp; Information Technology &middot; DevOps Lab</p>
+      </div>
+      <span class="badge">Task 1</span>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if success %}
+    <div class="alert alert-success" role="status">
+      <strong>Submission received.</strong> Your assignment link has been added to the list below.
+    </div>
+    {% endif %}
+
+    {% if errors %}
+    <div class="alert alert-error" role="alert">
+      <strong>Your submission was not saved. Please correct
+        {{ errors|length }} {{ "issue" if errors|length == 1 else "issues" }} below.</strong>
+      <ul>
+        {% for field, message in errors.items() %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <!-- Submission form -->
+    <section class="card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="form-heading">Submit an Assignment</h2>
+          <p>Enter your details and the link to your submitted work.</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <form method="post" action="{{ url_for('main.submit') }}">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Student Name</label>
+              <input type="text" id="name" name="name" value="{{ form.name }}"
+                     placeholder="e.g. Ayesha Khan"
+                     autocomplete="name" required
+                     {% if errors.get('name') %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+              {% if errors.get('name') %}
+              <p class="field-error" id="name-error">{{ errors.get('name') }}</p>
+              {% endif %}
+            </div>
+
+            <div class="field">
+              <label for="registration_number">Registration Number</label>
+              <input type="text" id="registration_number" name="registration_number"
+                     value="{{ form.registration_number }}"
+                     placeholder="e.g. FA22-BCS-001"
+                     autocomplete="off" required
+                     {% if errors.get('registration_number') %}aria-invalid="true" aria-describedby="reg-error"{% endif %}>
+              {% if errors.get('registration_number') %}
+              <p class="field-error" id="reg-error">{{ errors.get('registration_number') }}</p>
+              {% endif %}
+            </div>
+
+            <div class="field full">
+              <label for="assignment_title">Assignment Title</label>
+              <input type="text" id="assignment_title" name="assignment_title"
+                     value="{{ form.assignment_title }}"
+                     placeholder="e.g. DevOps Lab Mid &mdash; Task 1"
+                     required
+                     {% if errors.get('assignment_title') %}aria-invalid="true" aria-describedby="title-error"{% endif %}>
+              {% if errors.get('assignment_title') %}
+              <p class="field-error" id="title-error">{{ errors.get('assignment_title') }}</p>
+              {% endif %}
+            </div>
+
+            <div class="field full">
+              <label for="submission_url">Submission URL
+                <span class="optional">(http:// or https://)</span>
+              </label>
+              <input type="url" id="submission_url" name="submission_url"
+                     value="{{ form.submission_url }}"
+                     placeholder="https://github.com/username/repository"
+                     inputmode="url" required
+                     {% if errors.get('submission_url') %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
+              {% if errors.get('submission_url') %}
+              <p class="field-error" id="url-error">{{ errors.get('submission_url') }}</p>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Submit Assignment</button>
+            <p class="form-note">All fields are required. Please check your link before submitting.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Submission listing -->
+    <section class="card" aria-labelledby="list-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="list-heading">Submitted Assignments</h2>
+          <p>All submissions received so far.</p>
+        </div>
+        <span class="count-pill">
+          {{ submissions|length }} {{ "entry" if submissions|length == 1 else "entries" }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        {% if submissions %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-index" scope="col">#</th>
+                <th scope="col">Student Name</th>
+                <th scope="col">Registration Number</th>
+                <th scope="col">Assignment Title</th>
+                <th scope="col">Submission URL</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for submission in submissions %}
+              <tr>
+                <td class="col-index">{{ loop.index }}</td>
+                <td>{{ submission.get('name', '—') }}</td>
+                <td><span class="registration">{{ submission.get('registration_number', '—') }}</span></td>
+                <td>{{ submission.get('assignment_title', '—') }}</td>
+                <td class="url-cell">
+                  <a href="{{ submission.get('submission_url', '') }}" target="_blank"
+                     rel="noopener noreferrer">{{ submission.get('submission_url', '') }}</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+          <p class="empty-title">No submissions yet</p>
+          <p class="empty-text">Submitted assignments will appear here as soon as they are received.</p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Assignment Submission Portal &middot; DevOps Lab Mid &middot; Task 1
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.venv
+venv
+__pycache__
+.pytest_cache
+data
+test-report.json
+test-results.xml
+pytest-exit-code.txt
+*.pyc
