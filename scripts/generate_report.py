@@ -62,7 +62,7 @@ def repository_name():
     name = os.environ.get("REPOSITORY_NAME", "").strip()
     if not name:
         url = os.environ.get("GIT_URL", "").rstrip("/")
-        name = url.rsplit("/", 1)[-1] if url else "devops-lab-mid"
+        name = url.rsplit("/", 1)[-1] if url else "devops-assignment-portal"
         if name.endswith(".git"):
             name = name[:-4]
     return name
